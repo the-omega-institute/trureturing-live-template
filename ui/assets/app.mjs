@@ -574,10 +574,10 @@ function drawHolo3DFrame(dt = 0.016) {
   const isBlueprint = document.documentElement.dataset.look === 'blueprint';
   const isHolo = !isLight && !isBlueprint;
 
-  // 1. Background Atmosphere + Matrix Code Rain + Expanding Outer Constellation Nebula
+  // 1. Background Atmosphere + 0/1 Binary Matrix Rain / Sunlit Celestial Astrolabe Gallery + Outer Constellation Nebula
   const bg = ctx.createRadialGradient(w * 0.5, h * 0.36, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
   if (isLight) {
-    bg.addColorStop(0, '#f7f4ec'); bg.addColorStop(0.6, '#eeeae0'); bg.addColorStop(1, '#dfd9cc');
+    bg.addColorStop(0, '#eceae3'); bg.addColorStop(0.55, '#e2e5eb'); bg.addColorStop(1, '#d6dce6');
   } else if (isBlueprint) {
     bg.addColorStop(0, '#102644'); bg.addColorStop(0.55, '#0a182d'); bg.addColorStop(1, '#061020');
   } else {
@@ -587,8 +587,36 @@ function drawHolo3DFrame(dt = 0.016) {
   ctx.fillRect(0, 0, w, h);
 
   initMatrixAndNebula();
-  if (isHolo) {
-    const glyphs = ['∀', '∃', '⊢', '∎', 'λ', 'Σ', 'π', '∫', '∈', '⊂', '≤', '≥', '0', '1', 'A', 'I', '→', '↔', '≡'];
+  if (isLight) {
+    // Sunlit Celestial Astrolabe Drafting Gallery backdrop: subtle engraved meridian rings + compass ticks
+    const ax = w * 0.5 - holoCam.yaw * 46;
+    const ay = h * 0.28 + (holoCam.pitch - 0.5) * 32;
+    const baseR = Math.min(w, h) * 0.26;
+    ctx.save();
+    for (const [mult, alpha, dash] of [[1.0, 0.16, []], [1.46, 0.12, [4, 6]], [1.96, 0.09, []]]) {
+      ctx.strokeStyle = `rgba(42, 62, 88, ${alpha})`;
+      ctx.lineWidth = 1;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.arc(ax, ay, baseR * mult, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for (let k = 0; k < 72; k++) {
+      const a = (k / 72) * Math.PI * 2 + holoCam.yaw * 0.15;
+      const major = k % 6 === 0;
+      const r1 = baseR * (major ? 1.38 : 1.43);
+      const r2 = baseR * (major ? 1.54 : 1.49);
+      ctx.strokeStyle = major ? 'rgba(164, 126, 62, 0.34)' : 'rgba(54, 74, 102, 0.14)';
+      ctx.lineWidth = major ? 1.3 : 0.8;
+      ctx.beginPath();
+      ctx.moveTo(ax + Math.cos(a) * r1, ay + Math.sin(a) * r1);
+      ctx.lineTo(ax + Math.cos(a) * r2, ay + Math.sin(a) * r2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (isHolo) {
+    // Pure 0 / 1 binary flashing & cascading Matrix rain
     const tRain = (state.quiet || reduced) ? 3.5 : t;
     ctx.save();
     ctx.textAlign = 'center';
@@ -599,15 +627,17 @@ function drawHolo3DFrame(dt = 0.016) {
       const stepY = col.size + 4;
       const rows = Math.ceil(h / stepY) + col.len + 6;
       const headRow = Math.floor((tRain * col.speed + col.phase) % rows);
-      ctx.font = `600 ${col.size}px "Geist Mono", ui-monospace, Menlo, monospace`;
+      const flipTick = Math.floor(tRain * (3.2 + col.speed * 0.7) + col.seed);
+      ctx.font = `700 ${col.size}px "Geist Mono", ui-monospace, Menlo, monospace`;
       for (let k = 0; k < col.len; k++) {
         const r = headRow - k, py = r * stepY;
         if (py < -stepY || py > h) continue;
-        const ch = glyphs[Math.abs((col.seed + r * 7) % glyphs.length)];
-        ctx.fillStyle = k === 0
-          ? `rgba(218, 255, 232, ${(0.32 * col.depth * zoneFade).toFixed(3)})`
-          : `rgba(0, 238, 122, ${(0.18 * Math.pow(1 - k / col.len, 1.4) * col.depth * zoneFade).toFixed(3)})`;
-        ctx.fillText(ch, px, py);
+        const bit = ((col.seed + r * 13 + flipTick) & 1) ? '1' : '0';
+        const flash = (k === 0) || (((col.seed + r * 17 + flipTick) % 23) === 0);
+        ctx.fillStyle = flash
+          ? `rgba(224, 255, 236, ${(0.38 * col.depth * zoneFade).toFixed(3)})`
+          : `rgba(0, 238, 122, ${(0.19 * Math.pow(1 - k / col.len, 1.35) * col.depth * zoneFade).toFixed(3)})`;
+        ctx.fillText(bit, px, py);
       }
     }
     ctx.restore();
@@ -1378,9 +1408,17 @@ async function refreshLive() {
   }
 }
 
-function applyLook(look) {
+function applyLook(look, animate = true) {
   const docEl = document.documentElement;
   const btn = $('#theme-toggle');
+  const prevDark = docEl.dataset.theme !== 'light';
+  const nextDark = look !== 'light';
+  const veil = $('#theme-fade-veil');
+  if (animate && veil && prevDark !== nextDark && !reduced) {
+    veil.classList.remove('is-fading');
+    void veil.offsetWidth;
+    veil.classList.add('is-fading');
+  }
   if (look === 'light') {
     docEl.dataset.theme = 'light'; delete docEl.dataset.look;
     if (btn) btn.textContent = '☾';
@@ -1463,9 +1501,97 @@ if (boardEl && !/jsdom/i.test(navigator.userAgent || '')) {
   window.addEventListener('pointerup', () => { holoCam.dragging = false; });
 }
 
-try { const saved = localStorage.getItem(themeKey); if (saved) applyLook(saved); } catch {}
+// Optional opt-in NyxID Assistant & Voice Docent integration.
+// Zero third-party scripts load unless <meta name="nyxid-url" content="..."> or ?nyxid=<https-url> is explicitly configured.
+function initOptionalNyxAssistant() {
+  if (/jsdom/i.test(navigator.userAgent || '')) return;
+  let nyxidUrl = '';
+  try {
+    const q = new URLSearchParams(location.search).get('nyxid');
+    const meta = document.querySelector('meta[name="nyxid-url"]')?.content;
+    nyxidUrl = safeDataURL(q || meta || '') || '';
+  } catch {}
+  if (!nyxidUrl) return;
+
+  const verifyOrigin = document.querySelector('meta[name="nyxid-verification-origin"]')?.content || 'https://nyxid.ai';
+  const widgetSrc = document.querySelector('meta[name="nyx-widget-src"]')?.content
+    || 'https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.2.4/browser/nyx-widget.js';
+  const voiceName = document.querySelector('meta[name="nyx-voice-name"]')?.content || 'Docent';
+
+  const hostEl = document.createElement('nyx-assistant');
+  hostEl.id = 'nyx-assistant';
+  hostEl.setAttribute('appearance', 'console');
+  hostEl.setAttribute('layout', 'anchored');
+  hostEl.setAttribute('position', 'left');
+  hostEl.setAttribute('data-nyxid', nyxidUrl);
+  hostEl.setAttribute('data-verification-origin', verifyOrigin);
+  hostEl.setAttribute('data-storage', 'local');
+  hostEl.setAttribute('data-voice', 'true');
+  hostEl.setAttribute('data-voice-name', voiceName);
+  hostEl.setAttribute('data-voice-tour', 'true');
+  hostEl.setAttribute('data-instructions', 'Answer questions about this live AI organization observatory using current page context, read_view, and show_scene.');
+  $('#research-room')?.append(hostEl);
+
+  const registerTools = ({ host, z }) => {
+    hostEl.context = () => ({
+      organization: view()?.organization?.label || 'AI Organization',
+      observedAt: view()?.observed_at || null,
+      mode: state.mode,
+      selectedDepartment: department(state.selected)?.label || null,
+      departments: departments().map(d => ({
+        target: 'department:' + d.id,
+        label: d.label,
+        responsibility: d.responsibility,
+        running: countRunning(d),
+      })),
+    });
+    host.registerTool({
+      name: 'read_view',
+      description: 'Read current live organization metrics, departments, and recent activities.',
+      parameters: z.object({}),
+      execute: () => ({ ok: true, value: hostEl.context() }),
+    });
+    host.registerTool({
+      name: 'show_scene',
+      description: 'Navigate the observatory to overview, journey, live-ops, or department:<id>.',
+      parameters: z.object({ target: z.string() }),
+      execute: ({ target }) => {
+        if (target === 'journey') { setMode('journey'); return { ok: true }; }
+        if (target === 'live-ops') { setMode('organization'); openDock('live-ops'); return { ok: true }; }
+        if (target === 'overview') { state.focused = null; setMode('organization'); renderLens(); return { ok: true }; }
+        if (target.startsWith('department:')) {
+          const id = target.slice(11);
+          if (!department(id)) return { ok: false, message: 'Unknown department id' };
+          setMode('organization');
+          selectDepartment(id, true, true);
+          return { ok: true };
+        }
+        return { ok: false, message: 'Unsupported target' };
+      },
+    });
+  };
+  hostEl.addEventListener('nyx-ready', e => registerTools(e.detail));
+  if (hostEl.host) registerTools(hostEl);
+
+  if (!document.querySelector('script[data-nyx-sdk]')) {
+    const s = document.createElement('script');
+    s.defer = true;
+    s.dataset.nyxSdk = '1';
+    s.src = widgetSrc;
+    document.head.append(s);
+  }
+}
+
+try { const saved = localStorage.getItem(themeKey); if (saved) applyLook(saved, false); } catch {}
 updateControls();
 refreshLive();
 startLoop();
-setInterval(() => { if (!document.hidden && !state.isDemo) refreshLive(); }, 15000);
-setInterval(() => { if (!document.hidden) renderHealth(); }, 30000);
+initOptionalNyxAssistant();
+setInterval(() => { if (!document.hidden && !state.isDemo) refreshLive(); }, 8000);
+setInterval(() => { if (!document.hidden) renderHealth(); }, 5000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    renderHealth();
+    if (!state.isDemo) refreshLive();
+  }
+});

@@ -1,26 +1,25 @@
-# AI organization live harness
+# AI Organization Live Harness & 3D Observatory Template
 
-Map an organization's existing GitHub activity into departments, responsibilities,
-tasks, participants and actual cross-repository handoffs. The Rust library and CLI
-produce a stable, human-interface-ready `ai-org.live.v1` JSON view, paired with a
-zero-build starter honeycomb observatory in `ui/`.
+Turn any GitHub organization's live activity into a real-time 3D architectural observatory — mapping departments, responsibilities, tasks, active CI engines, and cross-repository handoffs into a stable `ai-org.live.v1` JSON stream paired with a zero-build 3D starter UI in `ui/`.
 
-The source adapters, reducer, persistence layer and starter UI are completely
-independent of trureturing. Organizations own their configuration, credentials,
-storage, publishing and UI customization. Nothing here assigns work, launches
-agents, changes observed repositories or sends messages. The live trureturing
-deployment is maintained in
-[trureturing-live](https://github.com/the-omega-institute/trureturing-live).
+> **See it running in production**: Explore the flagship live deployment at **[live.trureturing.org](https://live.trureturing.org/)** ([`the-omega-institute/trureturing-live`](https://github.com/the-omega-institute/trureturing-live)), powered by this Rust foundation and paired with the [NyxID Assistant SDK](https://github.com/ChronoAIProject/nyx-assistant-sdk) for live AI voice tours.
 
-## Start with GitHub
+## Open-source ecosystem
 
-1. Use this template, or install the CLI from a pinned release. The pinned Rust 1.95.0
-   builds the locked source with `cargo build --release --locked`.
-2. Copy `examples/organization.json` to `organization.json`. Replace the repository
-   placeholders and workflow paths; edit department names, responsibilities and
-   routes. Repository paths and routing are explicit, not guessed from titles.
-3. Validate and collect. `GH_TOKEN` is optional for public reads, but authenticated
-   collection is strongly preferable for a continuously running observer.
+| Project | What it does | Repository |
+|---|---|---|
+| **TruReturing Live (Flagship Showcase)** | Live 24/7 WebGL2 3D mathematical research observatory + Truth DAG starfield + Alexandra voice docent | [the-omega-institute/trureturing-live](https://github.com/the-omega-institute/trureturing-live) · [Live Site](https://live.trureturing.org/) |
+| **NyxID Assistant SDK** | Drop-in `<nyx-assistant>` widget adding scoped browser-authorized AI chat & live WebRTC voice tours to any static site | [ChronoAIProject/nyx-assistant-sdk](https://github.com/ChronoAIProject/nyx-assistant-sdk) · [Docs](https://chronoaiproject.github.io/nyx-assistant-sdk/en/) · [NyxID](https://nyxid.ai) |
+| **TruReturing Core** | Open formal mathematics library (conjectures, computation, Lean 4 proofs & verified Truth DAG) | [the-omega-institute/trureturing](https://github.com/the-omega-institute/trureturing) |
+| **TruReturing Books** | Living bilingual monographs built continuously from verified Lean theorems | [the-omega-institute/trureturing-books](https://github.com/the-omega-institute/trureturing-books) |
+
+The source adapters, reducer, persistence layer, and starter UI in this repository are **100% independent of TruReturing**. Your organization owns its configuration, credentials, storage, publishing, and UI customization. Nothing here assigns work, launches agents, modifies observed repositories, or sends messages.
+
+## Quick start with GitHub
+
+1. Click **Use this template** (or clone and build with the pinned Rust `1.95.0` toolchain: `cargo build --release --locked`).
+2. Copy `examples/organization.json` to `organization.json`. Replace repository placeholders and workflow paths, and define your departments, responsibilities, and relay routes. Routing is explicit — never guessed from issue titles.
+3. Validate, collect, and open the zero-build 3D starter UI:
 
 ```sh
 live-harness check --config organization.json
@@ -29,66 +28,86 @@ live-harness collect --config organization.json \
 python3 -m http.server 8780 --directory ui
 ```
 
-Open http://localhost:8780 to view your 3-tier architecture honeycomb (`Human in the
-Loop` / `24/7 AI Autonomous Loop` / `Delivery & Platform`), click any honeycomb cell
-to zoom into its spatial department map, trace task relays across repositories, and
-watch the live pulse and automated checker lights.
+Open http://localhost:8780 to explore your live 3D campus:
 
-- **Instant preview**: Running `python3 -m http.server 8780 --directory ui` before
-  your first collection automatically loads `ui/demo-organization.json` with a
-  `Demo Preview` badge.
-- **Custom feed URL**: Point the starter UI at any published `ai-org.live.v1` endpoint
-  using `?data=https://your-host/organization.json` or `<meta name="live-data" content="...">`.
-- **Light & dark observatory themes**: Toggle between Warm Ivory Studio and Obsidian
-  Slate modes directly from the header.
+- **Instant demo preview**: Serving `ui/` before your first collection automatically loads `ui/demo-organization.json` with a `DEMO` badge.
+- **Custom feed URL**: Stream any published `ai-org.live.v1` endpoint with `?data=https://your-host/organization.json` or `<meta name="live-data" content="...">`.
+- **Three distinct visual themes with anti-glare transitions**:
+  - **Matrix**: Pure `0 / 1` binary flashing & cascading construct.
+  - **Blueprint**: Deep cobalt engineering schematic.
+  - **Maquette (Light)**: Sunlit celestial astrolabe drafting gallery with engraved meridian rings.
+- **Interactive zoom-in chambers & Relay Trace**: Click any 3D department sculpture (or **Zoom In**) to inspect parallel lanes, active threads, and upstream/downstream jump portals; switch to **Relay Trace** to follow a single task across repositories.
+- **Mobile-first responsive layouts**: Fullscreen scrollable department chambers and single-column Relay Trace sheets on phones, plus 8-second live polling and immediate refresh when returning to a backgrounded tab.
 
-Run the same collection command approximately once a minute from your existing
-worker, scheduler or GitHub Action. Keep one writer per checkpoint; the local store
-also uses an OS file lock. Persist `.live-state/` on durable storage between workers.
-Publish **only** the output view, never the checkpoint or raw adapter input. The
-checkpoint contains source identifiers needed for recovery and is created with
-owner-only permissions on Unix.
+## Add an AI Chat & Voice Docent with NyxID
 
-The GitHub collector reads public repository metadata before activity. It reads
-bounded issues, PRs, discussion and inline review comments. Actions sources can
-select exact workflow files. Recent runs and separately sampled active/waiting
-runs are combined, so a long-running coordinator is not hidden by newer CI runs.
-Pagination limits remain explicit; counts describe observed activities.
+You can attach a browser-authorized AI assistant and interactive voice tour guide to your static observatory using **[NyxID](https://nyxid.ai)** and **[`ChronoAIProject/nyx-assistant-sdk`](https://github.com/ChronoAIProject/nyx-assistant-sdk)** — with **zero credentials stored in your repo or frontend bundle**.
 
-The process prints source-level read failures to stderr without credentials or
-response bodies. Successful sources update independently. A failed source retains
-its last observation and becomes stale; a total outage exits nonzero and preserves
-both published files. The caller should retry with normal backoff, retaining the
-original process/job handle while a job remains active.
+### Option 1: Zero-code opt-in on the starter UI
 
-Each source can set `poll_seconds` (default 60) and `freshness_seconds` (otherwise
-the organization default). Busy research and coordinator sources can update every
-minute while infrequently changing tools are checked every five minutes. A private
-HTTP cache beside the checkpoint keeps ETags and bounded native responses. Requests
-still reach GitHub; authenticated 304 responses avoid primary API quota charges.
-This cache is an optimization, never the public view. Do not publish it. Collection
-statistics separate total requests from responses that were not 304.
-Cadence is measured from the previous collection's start, with 500 ms of launch
-jitter tolerance. Request latency does not double a one-minute worker's interval;
-data freshness continues to use each source's actual successful observation time.
+The starter UI stays completely free of third-party network calls by default. To enable `<nyx-assistant>` with pre-wired `read_view` and `show_scene` navigation tools, either:
+
+- Append `?nyxid=https://your-nyxid-gateway.example` to your observatory URL, **or**
+- Add one `<meta>` tag inside `ui/index.html`:
+
+```html
+<meta name="nyxid-url" content="https://your-nyxid-gateway.example">
+<meta name="nyxid-verification-origin" content="https://nyxid.ai">
+<meta name="nyx-voice-name" content="Alexandra">
+```
+
+(For strict zero-CDN hosting, copy `browser/nyx-widget.js` from [`@chronoai/nyx-assistant-sdk`](https://github.com/ChronoAIProject/nyx-assistant-sdk) into `ui/assets/nyx-widget.js` and add `<meta name="nyx-widget-src" content="assets/nyx-widget.js">`.)
+
+### Option 2: Direct custom `<nyx-assistant>` embed
+
+Embed the widget directly in any HTML page and register your own page tools:
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/ChronoAIProject/nyx-assistant-sdk@v0.2.4/browser/nyx-widget.js"></script>
+<nyx-assistant
+  id="nyx-assistant"
+  appearance="console"
+  layout="anchored"
+  position="left"
+  data-nyxid="https://your-nyxid-gateway.example"
+  data-verification-origin="https://nyxid.ai"
+  data-storage="local"
+  data-voice="true"
+  data-voice-name="Alexandra"
+  data-voice-tour="true"
+  data-instructions="Explain this organization's live activity using read_view and show_scene."
+></nyx-assistant>
+```
+
+### How NyxID browser authorization & voice tours work
+
+1. **Scoped visitor authorization**: Visitors click **Nyx Assistant**, verify an authorization code on [nyxid.ai](https://nyxid.ai), and grant only the requested services (`llm-nyx` / `chrono-llm-public` for chat, `llm-openai` for WebRTC voice).
+2. **Encrypted local session**: The SDK encrypts the scoped child credential via Web Crypto AES-GCM using a non-exportable key in IndexedDB. Disconnecting revokes the child credential across all same-origin tabs.
+3. **Interactive voice docent**: Visitors click the call button beside the empty message box, grant microphone access, and say `"Start the tour"`. The docent calls your registered `read_view` and `show_scene` tools to navigate departments and narrate live activity in real time.
+
+See a full production example (including tab-screenshot vision and live event digests) in [`the-omega-institute/trureturing-live`](https://github.com/the-omega-institute/trureturing-live) and the [NyxID Assistant SDK documentation](https://chronoaiproject.github.io/nyx-assistant-sdk/en/).
+
+## Continuous collection & cadence tuning
+
+Run `live-harness collect` on a recurring worker, scheduler, or GitHub Action. Keep one writer per checkpoint (the local store uses an OS file lock) and persist `.live-state/` between workers. Publish **only** the output view (`organization.json`), never the checkpoint or raw adapter HTTP cache.
+
+- Each source configures `poll_seconds` (`15..=3600`, default `60`) and `freshness_seconds` (`>= poll_seconds`).
+- For low-latency live dashboards (~25–40s end-to-end delay at zero cost on public GitHub Actions), run your worker on a **25-second** loop with `poll_seconds: 25` on hot discussion/CI sources, `90` on primary PR/issue/review sources, and `180` on lower-traffic repositories.
+- A private HTTP cache beside the checkpoint stores ETags and bounded native responses; authenticated `304 Not Modified` responses do not charge GitHub's primary API rate limit. Do not publish this cache.
+- Cadence is measured from the previous collection's start (with 500 ms jitter tolerance), so request latency does not drift a recurring worker.
+- Source-level failures print to stderr without credentials or response bodies; successful sources update independently, while a total outage exits nonzero and preserves existing published files.
 
 ## Meaning of the view
 
 - GitHub accounts are participants, not independently identified AI sessions.
 - `running_automations` counts fresh workflow runs with `in_progress` status.
-- `running_sessions` requires an explicitly enabled runtime source and a fresh
-  lifecycle event. Polling an old event does not renew a session's presence.
-- A successful workflow is successful execution. A merged PR is a merged
-  contribution. Neither is promoted to a proven mathematical result or sent email.
-- Configured `routes` describe responsibilities. Entries in `handoffs` currently
-  carry `kind: reference`: an explicit source link to a task observed in another
-  department. They establish a research connection, not a private dispatch, direct
-  message or transfer of responsibility.
+- `running_sessions` requires an explicitly enabled runtime source and a fresh lifecycle event. Polling an old event does not renew a session's presence.
+- A successful workflow is successful execution; a merged PR is a merged contribution. Neither is promoted to an attested research outcome or sent external message.
+- Configured `routes` describe responsibilities. Entries in `handoffs` carry `kind: reference`: an explicit source link to a task observed in another department.
 
 ## Runtime imports
 
-Independent Codex / Claude / AGY / heca sessions can use `report` without running
-inside CMA. Add a source such as the following to your organization's `sources`:
+Independent Codex / Claude / AGY / heca sessions can use `report` without running inside CMA. Add a runtime source to `organization.json`:
 
 ```json
 {"id":"researcher-a","kind":"session","department":"research","label":"Research seat A",
@@ -97,13 +116,7 @@ inside CMA. Add a source such as the following to your organization's `sources`:
  "public_label":"Developing the current proof","publish":true}}
 ```
 
-The session's own integration reports the state it actually knows. `report`
-generates the next cursor under the checkpoint lock, so separate command
-invocations recover consistently. While work continues, emit a fresh `working`
-report before the configured lease expires; emit `waiting`, `succeeded`, `failed`
-or `cancelled` when that phase changes. A settled generation cannot work again;
-start a new generation for a new turn/run. The command does not inspect a process
-or infer that an open terminal is doing research.
+The session's own integration reports the state it actually knows under the checkpoint lock:
 
 ```sh
 live-harness report --config organization.json --source researcher-a \
@@ -111,65 +124,15 @@ live-harness report --config organization.json --source researcher-a \
   --state .live-state/checkpoint.json --output public/organization.json
 ```
 
-Private bindings stay in the local checkpoint. Only the owner-approved public
-role, tool, status and registered public task appear in the output. Connect the
-output through your deployment's authorized transport; this command does not send
-it to GitHub, a public server or any other person.
+Private bindings remain in the local checkpoint; only owner-approved public role, tool, status, and registered public task appear in the output. Runtime imports operate solely on **owner-supplied local files**.
 
-Runtime imports operate on **owner-supplied local files**. The harness does not
-discover sessions, request CMA/NyxID credentials, connect to private endpoints or
-publish transcripts. Explicitly register a `cma` or `nyxid` source with its resource
-binding, public actor, public label and `publish: true` before importing.
-
-`import-cma` accepts a contiguous page of CMA's durable `AgentLogEntry` records
-(`agent_id`, `seq`, `appended_at`, `kind`) plus an `after` cursor. It projects only
-lifecycle statuses and advances through discarded content events without storing
-their text. It fences turns with `turn_sequence` and rejects gaps or foreign agents.
-`import-nyxid` accepts an explicitly reduced gateway **delivery receipt**, never an
-event payload or conversation. It reports delivery status, not agent completion.
-Current wire shapes and source references are in [the contract](docs/CONTRACT.md).
-These adapters are tested against representative wire fixtures; deployment access
-and compatibility with a specific live service must be separately established.
+## Verification
 
 ```sh
-live-harness import-cma --config organization.json --input authorized-page.json \
-  --at 2026-11-23T12:00:00Z --state .live-state/checkpoint.json \
-  --output public/organization.json
+./check.sh
+node --check ui/assets/app.mjs
 ```
 
-## Reproduce and recover
+See [docs/CONTRACT.md](docs/CONTRACT.md) for the stable `ai-org.live.v1` JSON schema and adapter contract.
 
-`ingest` accepts the strict normalized `Ingest` contract. `import-github` accepts
-allowlisted native observations from another existing reader. `replay` accepts an
-array of normalized transactions, ordered by explicit `as_of` timestamps, and
-builds the view offline from an empty state. No wall clock or network participates
-in reduction or projection.
-
-```sh
-live-harness replay --config organization.json --input transactions.json \
-  --output replay.json
-live-harness project --config organization.json --state .live-state/checkpoint.json \
-  --at 2026-11-23T12:05:00Z --output public/organization.json
-```
-
-The checkpoint is authoritative. If a crash happens after its atomic rename but
-before the view rename, `project` regenerates the view. Invalid input cannot
-partially update the checkpoint. New sources can be added; presentation labels and
-department assignments can change. Changing an existing source's authority
-(repository, runtime binding or workflow selection) is rejected: register a new
-source identity rather than silently relabeling old observations.
-
-## Validate changes
-
-```sh
-cargo fmt --all --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked
-```
-
-Tests cover reordered events, idempotency, conflicting duplicates, stale presence,
-new attempts, poisoned transactions, crash recovery, concurrent replay, native
-adapter boundaries, content exclusion and bounded retention. The implementation's
-current limits and the upstream designs it draws on are documented in the contract.
-
-Code: MIT. Original source records retain their authorship and repository identity.
+Code: MIT.
