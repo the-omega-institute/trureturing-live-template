@@ -7,12 +7,13 @@
   <meta name="description" content="3D Matrix architecture observatory starter UI for 24/7 human + AI GitHub organizations powered by live-harness.">
   <title>AI Organization // LIVE · 3D Matrix Observatory</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/app.css?v=template-v2">
-  <script type="module" src="assets/app.mjs?v=template-v2"></script>
+  <link rel="stylesheet" href="assets/app.css?v=template-v3">
+  <script type="module" src="assets/app.mjs?v=template-v3"></script>
 </head>
 <body>
   <a class="skip-link" href="#institute">Skip to 3D observatory</a>
   <div class="fui-scan-sweep" id="fui-scan-sweep" aria-hidden="true"></div>
+  <div class="theme-fade-veil" id="theme-fade-veil" aria-hidden="true"></div>
 
   <div class="cinema-stage" id="institute">
     <!-- Top Floating Borderless FUI HUD -->
@@ -263,10 +264,22 @@
   --output ui/organization.json</pre>
               </div>
               <div class="connect-card">
-                <h4>03 // OPTIONAL COSMIC DAG NEBULA</h4>
-                <p>Drop a compact <code>ui/nebula.json</code> (schema <code>trureturing-truth-nebula.v1</code>) or pass <code>?data=&lt;https-url&gt;</code> to stream any public <code>ai-org.live.v1</code> feed into this 3D Matrix observatory.</p>
+                <h4>03 // STREAM OR PREVIEW LOCALLY</h4>
+                <p>Serve <code>ui/</code> statically with zero build step, or pass <code>?data=&lt;https-url&gt;</code> to stream any published <code>ai-org.live.v1</code> feed into this 3D observatory.</p>
                 <pre>python3 -m http.server -d ui 8080</pre>
               </div>
+              <div class="connect-card">
+                <h4>04 // ADD NYXID VOICE &amp; CHAT DOCENT</h4>
+                <p>Opt in to browser-authorized AI chat and live voice tours via <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk" target="_blank" rel="noopener noreferrer">nyx-assistant-sdk</a> &amp; <a href="https://nyxid.ai" target="_blank" rel="noopener noreferrer">NyxID</a> with <code>?nyxid=&lt;gateway-url&gt;</code> or a meta tag:</p>
+                <pre>&lt;meta name="nyxid-url" content="https://your-nyxid-gateway.example"&gt;</pre>
+              </div>
+            </div>
+            <div class="connect-ecosystem">
+              <span>Built with <strong>live-harness</strong> · Explore the open-source ecosystem:</span>
+              <a href="https://live.trureturing.org/" target="_blank" rel="noopener noreferrer">Live Showcase (TruReturing) ↗</a>
+              <a href="https://github.com/the-omega-institute/trureturing-live" target="_blank" rel="noopener noreferrer">trureturing-live ↗</a>
+              <a href="https://github.com/the-omega-institute/trureturing-live-template" target="_blank" rel="noopener noreferrer">Template Repo ↗</a>
+              <a href="https://github.com/ChronoAIProject/nyx-assistant-sdk" target="_blank" rel="noopener noreferrer">NyxID SDK ↗</a>
             </div>
           </div>
         </div>
