@@ -1,6 +1,7 @@
 pub mod adapters;
 pub mod github;
 pub mod model;
+pub mod publication;
 pub mod store;
 
 use chrono::{DateTime, TimeDelta, Utc};

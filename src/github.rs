@@ -37,7 +37,7 @@ pub type ReaderCache = BTreeMap<String, CachedResponse>;
 #[serde(deny_unknown_fields)]
 pub struct CachedResponse {
     etag: String,
-    value: Value,
+    pub value: Value,
     complete: bool,
 }
 
