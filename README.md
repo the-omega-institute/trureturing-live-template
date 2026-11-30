@@ -136,3 +136,9 @@ node --check ui/assets/app.mjs
 See [docs/CONTRACT.md](docs/CONTRACT.md) for the stable `ai-org.live.v1` JSON schema and adapter contract.
 
 Code: MIT.
+
+### Rust publication primitives
+
+The `publication` library module supplies a bounded GitHub transport, immutable-blob recovery, public-checkpoint validation, rolling deployment-window counting, and a machine-owned orphan-pointer publisher. Consumers implement their domain projection in Rust and call these library APIs directly. `github::CachedResponse::value` exposes already-read public source payloads so downstream projections do not repeat API reads.
+
+`PointerPublisher` validates the owner marker and empty parent list, rejects human/source branches, tracks the expected head, and rechecks the pointer after preparing the tree. Keep the caller's existing single-writer workflow concurrency: GitHub's forced ref-update API does not supply compare-and-swap semantics. Mutations are never automatically retried after an ambiguous response. The HTTP cache remains private; only a validated GitHub-only recovery checkpoint may enter a public pointer.
