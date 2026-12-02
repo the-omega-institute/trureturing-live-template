@@ -4,7 +4,9 @@
   "owners": [
     "host",
     "setup",
-    "setup-proof"
+    "setup-proof",
+    "foundation",
+    "foundation-tests"
   ],
   "projects": [],
   "scripts": [
@@ -65,6 +67,38 @@
           "tool": "sh",
           "argv": [
             ".chrono-harness/verification/check.sh"
+          ]
+        }
+      }
+    },
+    {
+      "id": "foundation",
+      "path": "src/lib.rs",
+      "language": "rust",
+      "test_script": "foundation-tests",
+      "actions": {
+        "build": {
+          "operation": "build.foundation",
+          "tool": "cargo",
+          "argv": [
+            "build",
+            "--release",
+            "--locked"
+          ]
+        }
+      }
+    },
+    {
+      "id": "foundation-tests",
+      "path": "tests/contracts.rs",
+      "language": "rust",
+      "tests_for": "foundation",
+      "actions": {
+        "execute": {
+          "operation": "check.foundation",
+          "tool": "sh",
+          "argv": [
+            "check.sh"
           ]
         }
       }

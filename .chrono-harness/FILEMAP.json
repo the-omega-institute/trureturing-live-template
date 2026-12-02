@@ -35,7 +35,7 @@
     {"path": ".github/PULL_REQUEST_TEMPLATE.md", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
     {"path": ".github/dependabot.yml", "owner": "host", "surface": "membership", "cost": "unmeasured", "edges": []},
     {"path": ".github/roadmap.cjs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": ".github/workflows/check.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
+    {"path": ".github/workflows/check.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
     {"path": ".github/workflows/dependabot-auto-merge.yml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
     {"path": ".github/workflows/file-checks.yml", "owner": "host", "surface": "membership", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}], "verification": {"role": "data", "roots": []}},
     {"path": ".github/workflows/harness-setup.yml", "owner": "host", "surface": "membership", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:setup-proof"}]},
@@ -44,25 +44,25 @@
     {"path": ".gitignore", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
     {"path": "AGENTS.md", "owner": "host", "surface": "instruction-policy", "cost": "unmeasured", "edges": [], "symlink": "CLAUDE.md"},
     {"path": "CLAUDE.md", "owner": "host", "surface": "instruction-policy", "cost": "unmeasured", "edges": []},
-    {"path": "Cargo.lock", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "Cargo.toml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
+    {"path": "Cargo.lock", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "Cargo.toml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
     {"path": "LICENSE", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
     {"path": "README.md", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": [], "verification": {"role": "data", "roots": []}},
-    {"path": "check.sh", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
+    {"path": "check.sh", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
     {"path": "docs/CONTRACT.md", "owner": "host", "surface": "documentation", "cost": "unmeasured", "edges": []},
-    {"path": "examples/organization.json", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "rust-toolchain.toml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/adapters.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/github.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/lib.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/main.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/model.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/publication.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "src/store.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
+    {"path": "examples/organization.json", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "rust-toolchain.toml", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/adapters.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/github.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/lib.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/main.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/model.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/publication.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "src/store.rs", "owner": "foundation", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
     {"path": "template.json", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "tests/cli.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "tests/contracts.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
-    {"path": "tests/publication.rs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
+    {"path": "tests/cli.rs", "owner": "foundation-tests", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "tests/contracts.rs", "owner": "foundation-tests", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
+    {"path": "tests/publication.rs", "owner": "foundation-tests", "surface": "product", "cost": "unmeasured", "edges": [{"kind": "test-execution", "to": "test:foundation-tests"}]},
     {"path": "ui/assets/app.css", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
     {"path": "ui/assets/app.mjs", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
     {"path": "ui/assets/mark.svg", "owner": "host", "surface": "product", "cost": "unmeasured", "edges": []},
@@ -79,6 +79,13 @@
       ],
       "timeout_seconds": 300,
       "output_limit_bytes": 2097152
+    },
+    "test:foundation-tests": {
+      "operations": [
+        "check.foundation"
+      ],
+      "timeout_seconds": 600,
+      "output_limit_bytes": 2097152
     }
   },
   "cost_models": {
@@ -93,6 +100,10 @@
   "test_costs": [
     {
       "test": "setup-proof",
+      "cost": "unmeasured"
+    },
+    {
+      "test": "foundation-tests",
       "cost": "unmeasured"
     }
   ]

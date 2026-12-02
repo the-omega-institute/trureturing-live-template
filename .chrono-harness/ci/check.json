@@ -20,7 +20,9 @@
     ],
     "operation_timeout_seconds": 600,
     "operation_output_limit_bytes": 2097152,
-    "environment": {},
+    "environment": {
+      "CARGO_TARGET_DIR": ".chrono-harness/state/foundation-target"
+    },
     "registration_config": ".chrono-harness/config.json",
     "facts_config": ".chrono-harness/config.json",
     "units": {
@@ -29,6 +31,12 @@
           "test:setup-proof"
         ],
         "report_path": ".chrono-harness/state/setup/check.json"
+      },
+      "foundation": {
+        "tests": [
+          "test:foundation-tests"
+        ],
+        "report_path": ".chrono-harness/state/foundation/check.json"
       }
     },
     "shared_operations": {}
