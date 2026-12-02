@@ -18,7 +18,8 @@
   },
   "integration": {
     "tests": [
-      "setup-proof"
+      "setup-proof",
+      "foundation-tests"
     ],
     "bind": [
       "base",
