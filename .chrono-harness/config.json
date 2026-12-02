@@ -4,7 +4,7 @@
   "enforcement": "enabled",
   "runner": {
     "path": ".chrono-harness/bin/chrono-harness",
-    "version": "0.1.31",
+    "version": "0.1.32",
     "sha256": null
   },
   "registries": {
@@ -156,7 +156,7 @@
       "version_argv": [
         "--version"
       ],
-      "expected_version": null
+      "expected_version": "chrono-judge-ci 0.1.20"
     },
     {
       "id": "chrono-harness",
