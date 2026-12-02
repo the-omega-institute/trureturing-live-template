@@ -145,4 +145,4 @@ The `publication` library module supplies a bounded GitHub transport, immutable-
 
 ## Repository checks
 
-Run `mise trust` and `mise run harness-setup` from the repository root to install the template tools and bind them to this checkout. Run `mise exec -- chrono-harness check` on the development worktree. [File registry](.chrono-harness/FILEMAP.json) · [Setup and check commands](.chrono-harness/USAGE.md)
+Run `mise trust` and `mise run harness-setup` from the repository root to install the template tools and bind them to this checkout. The file registry lists the inputs for the next change check. [File registry](.chrono-harness/FILEMAP.json) · [Setup and check commands](.chrono-harness/USAGE.md)
