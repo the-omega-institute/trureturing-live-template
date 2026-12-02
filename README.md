@@ -142,7 +142,3 @@ Code: MIT.
 The `publication` library module supplies a bounded GitHub transport, immutable-blob recovery, public-checkpoint validation, rolling deployment-window counting, and a machine-owned orphan-pointer publisher. Consumers implement their domain projection in Rust and call these library APIs directly. `github::CachedResponse::value` exposes already-read public source payloads so downstream projections do not repeat API reads.
 
 `PointerPublisher` validates the owner marker and empty parent list, rejects human/source branches, tracks the expected head, and rechecks the pointer after preparing the tree. Keep the caller's existing single-writer workflow concurrency: GitHub's forced ref-update API does not supply compare-and-swap semantics. Mutations are never automatically retried after an ambiguous response. The HTTP cache remains private; only a validated GitHub-only recovery checkpoint may enter a public pointer.
-
-## Repository checks
-
-Run `mise trust` and `mise run harness-setup` from the repository root to install the template tools and bind them to this checkout. The file registry lists the inputs for the next change check. [File registry](.chrono-harness/FILEMAP.json) · [Setup and check commands](.chrono-harness/USAGE.md)
