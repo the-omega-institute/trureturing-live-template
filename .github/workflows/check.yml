@@ -7,7 +7,6 @@ permissions:
   contents: read
 jobs:
   check:
-    name: Rust foundation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
